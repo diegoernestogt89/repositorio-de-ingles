@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración - English 3°</title>
+  <meta name="description" content="Panel del administrador para evaluar, aprobar y rechazar recursos didácticos del repositorio.">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Hojas de Estilos Personalizadas -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- NAVBAR FIJA -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/logo.svg" alt="Logo Repositorio" onerror="this.src='https://placehold.co/80x80/1565c0/ffffff?text=ENG3'">
+        <span>English 3° - Admin</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="recursos.html"><i class="bi bi-folder2-open me-1"></i>Recursos</a>
+          </li>
+          <li class="nav-item ms-lg-2" id="loginBtnContainer">
+            <!-- Cargado por JS -->
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENEDOR DASHBOARD -->
+  <main class="container dashboard-container">
+    <!-- PANEL DE ESTADÍSTICAS GENERALES -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stats-card blue fade-in-up">
+          <i class="bi bi-hourglass-split"></i>
+          <h6 class="text-muted text-xs">Pendientes</h6>
+          <span class="stats-number" id="adminCountPending">0</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stats-card green fade-in-up delay-1">
+          <i class="bi bi-check-circle-fill"></i>
+          <h6 class="text-muted text-xs">Aprobados</h6>
+          <span class="stats-number text-success" id="adminCountApproved">0</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stats-card yellow fade-in-up delay-2">
+          <i class="bi bi-x-circle-fill" style="color:var(--color-danger)"></i>
+          <h6 class="text-muted text-xs">Rechazados</h6>
+          <span class="stats-number text-danger" id="adminCountRejected">0</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stats-card fade-in-up delay-3" style="border-color: var(--color-primary-dark);">
+          <i class="bi bi-journal-text text-primary"></i>
+          <h6 class="text-muted text-xs">Total General</h6>
+          <span class="stats-number text-primary" id="adminCountTotal">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- MENÚ SIDEBAR -->
+      <aside class="col-lg-3 mb-4">
+        <div class="sidebar-menu shadow-sm">
+          <div class="text-center py-3 border-bottom mb-3">
+            <img src="img/admin.svg" alt="Foto Admin" class="rounded-circle border border-3 border-success mb-2" style="width: 70px; height: 70px;" onerror="this.src='https://placehold.co/70x70/43a047/ffffff?text=A'">
+            <h6 class="m-0 fw-bold text-success" id="adminName">Administrador</h6>
+            <span class="text-muted text-xs">Gestión del Sistema</span>
+          </div>
+          
+          <a href="#" class="menu-item active" onclick="switchAdminTab(event, 'pendiente')">
+            <i class="bi bi-clock-history"></i> Recursos Pendientes
+          </a>
+          <a href="#" class="menu-item" onclick="switchAdminTab(event, 'aprobado')">
+            <i class="bi bi-check2-square"></i> Recursos Aprobados
+          </a>
+          <a href="#" class="menu-item" onclick="switchAdminTab(event, 'rechazado')">
+            <i class="bi bi-slash-circle"></i> Recursos Rechazados
+          </a>
+          <a href="#" class="menu-item" onclick="switchAdminTab(event, 'usuarios')">
+            <i class="bi bi-people-fill"></i> Cuentas Docentes
+          </a>
+          <hr class="my-2 border-2">
+          <a href="#" class="menu-item logout" id="btnAdminLogout">
+            <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+          </a>
+        </div>
+      </aside>
+
+      <!-- SECCIONES DE CONTENIDO DE TABLAS -->
+      <section class="col-lg-9">
+        
+        <!-- VISTA DE RECURSOS POR ESTADO -->
+        <div id="tab-recursos-admin" class="dashboard-tab">
+          <div class="dashboard-card fade-in-up">
+            <h3 class="mb-4 text-primary-dark border-bottom pb-3" id="adminTabTitle">
+              <i class="bi bi-hourglass-split me-2 text-warning"></i>Cola de Moderación Pendiente
+            </h3>
+            
+            <div class="table-responsive">
+              <table class="table custom-table">
+                <thead>
+                  <tr>
+                    <th>Título</th>
+                    <th>Docente</th>
+                    <th>Habilidad</th>
+                    <th>Formato</th>
+                    <th>Fecha</th>
+                    <th class="text-center" style="width: 180px;">Acciones de Moderación</th>
+                  </tr>
+                </thead>
+                <tbody id="adminResourcesTable">
+                  <!-- Dinámico JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISTA DE USUARIOS -->
+        <div id="tab-usuarios-admin" class="dashboard-tab d-none">
+          <div class="dashboard-card fade-in-up">
+            <h3 class="mb-4 text-primary-dark border-bottom pb-3">
+              <i class="bi bi-people-fill me-2 text-success"></i>Cuentas de Docentes Autorizadas
+            </h3>
+            
+            <div class="row g-3">
+              <!-- Cuenta 1 -->
+              <div class="col-md-6">
+                <div class="card border rounded-3 shadow-sm p-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <img src="img/teacher.svg" class="rounded-circle border border-primary p-1" style="width: 55px; height: 55px;" onerror="this.src='https://placehold.co/55x55/1565c0/ffffff?text=T'">
+                    <div>
+                      <h6 class="m-0 fw-bold text-primary-dark">Prof. Carolina Rojas</h6>
+                      <p class="text-muted text-xs mb-1">teacher@recursos.edu</p>
+                      <span class="badge bg-success-light text-success rounded-pill text-xs">Activo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Cuenta 2 -->
+              <div class="col-md-6">
+                <div class="card border rounded-3 shadow-sm p-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <img src="img/teacher.svg" class="rounded-circle border border-secondary p-1" style="width: 55px; height: 55px;" onerror="this.src='https://placehold.co/55x55/ffb300/ffffff?text=T'">
+                    <div>
+                      <h6 class="m-0 fw-bold text-primary-dark">Prof. Luis Gómez</h6>
+                      <p class="text-muted text-xs mb-1">luis.gomez@recursos.edu</p>
+                      <span class="badge bg-success-light text-success rounded-pill text-xs">Activo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <p class="mb-0">&copy; 2026 Repositorio de Recursos Digitales de Inglés - Grado Tercero. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JS Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/ui.js"></script>
+  
+  <script>
+    let currentAdminFilter = 'pendiente'; // pendiente, aprobado, rechazado
+
+    document.addEventListener('appReady', () => {
+      // 1. Proteger acceso. Si no es admin, redirige
+      if (!window.UI.checkProtection('admin')) return;
+      
+      // Configurar navbar común
+      window.UI.setupNavbar();
+
+      // Cargar nombre de administrador activo
+      const user = window.AuthService.getCurrentUser();
+      document.getElementById('adminName').innerText = user.nombre;
+
+      // Cerrar sesión
+      document.getElementById('btnAdminLogout').addEventListener('click', (e) => {
+        e.preventDefault();
+        window.AuthService.logout();
+      });
+
+      // Cargar datos y renderizar tabla
+      loadAdminDashboardData();
+    });
+
+    // Cambiar de Pestaña de Moderación
+    function switchAdminTab(e, status) {
+      e.preventDefault();
+      
+      // Activar pestañas generales si es usuario
+      const tabRecursos = document.getElementById('tab-recursos-admin');
+      const tabUsuarios = document.getElementById('tab-usuarios-admin');
+      
+      // Remover clase activa del menú
+      document.querySelectorAll('.sidebar-menu .menu-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      e.currentTarget.classList.add('active');
+
+      if (status === 'usuarios') {
+        tabRecursos.classList.add('d-none');
+        tabUsuarios.classList.remove('d-none');
+      } else {
+        tabRecursos.classList.remove('d-none');
+        tabUsuarios.classList.add('d-none');
+        
+        currentAdminFilter = status;
+        
+        // Actualizar título de la sección
+        const titleEl = document.getElementById('adminTabTitle');
+        if (status === 'pendiente') titleEl.innerHTML = '<i class="bi bi-hourglass-split me-2 text-warning"></i>Cola de Moderación Pendiente';
+        if (status === 'aprobado') titleEl.innerHTML = '<i class="bi bi-check2-square me-2 text-success"></i>Materiales Didácticos Aprobados';
+        if (status === 'rechazado') titleEl.innerHTML = '<i class="bi bi-slash-circle me-2 text-danger"></i>Materiales Rechazados';
+        
+        loadAdminDashboardData();
+      }
+    }
+
+    // Cargar Estadísticas y Tabla
+    function loadAdminDashboardData() {
+      const allResources = window.ResourceService.getAll();
+
+      // 1. Calcular Contadores
+      const pendientes = allResources.filter(r => r.estado === 'pendiente').length;
+      const aprobados = allResources.filter(r => r.estado === 'aprobado').length;
+      const rechazados = allResources.filter(r => r.estado === 'rechazado').length;
+
+      document.getElementById('adminCountPending').innerText = pendientes;
+      document.getElementById('adminCountApproved').innerText = aprobados;
+      document.getElementById('adminCountRejected').innerText = rechazados;
+      document.getElementById('adminCountTotal').innerText = allResources.length;
+
+      // 2. Filtrar Recursos para la tabla activa
+      const filtered = allResources.filter(r => r.estado === currentAdminFilter);
+
+      // Renderizar tabla
+      const tableBody = document.getElementById('adminResourcesTable');
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-4 text-muted italic">
+              <i class="bi bi-check-all" style="font-size: 2rem; color: var(--color-success);"></i>
+              <p class="mb-0 mt-2">No hay recursos en esta categoría.</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tableBody.innerHTML = filtered.map(r => {
+        let actionButtons = '';
+        if (currentAdminFilter === 'pendiente') {
+          actionButtons = `
+            <button onclick="changeStatus('${r.id}', 'aprobado')" class="btn btn-sm btn-success rounded-pill me-1" title="Aprobar"><i class="bi bi-check-lg"></i></button>
+            <button onclick="changeStatus('${r.id}', 'rechazado')" class="btn btn-sm btn-danger rounded-pill me-1" title="Rechazar"><i class="bi bi-x-lg"></i></button>
+          `;
+        } else if (currentAdminFilter === 'aprobado') {
+          actionButtons = `
+            <a href="detalle.html?id=${r.id}" class="btn btn-sm btn-outline-primary rounded-pill me-1" title="Ver"><i class="bi bi-eye"></i></a>
+            <button onclick="changeStatus('${r.id}', 'rechazado')" class="btn btn-sm btn-outline-danger rounded-pill" title="Rechazar/Ocultar"><i class="bi bi-slash-circle"></i></button>
+          `;
+        } else if (currentAdminFilter === 'rechazado') {
+          actionButtons = `
+            <button onclick="changeStatus('${r.id}', 'aprobado')" class="btn btn-sm btn-outline-success rounded-pill me-1" title="Aprobar"><i class="bi bi-check-lg"></i></button>
+            <button onclick="deleteResourceDirect('${r.id}')" class="btn btn-sm btn-danger rounded-pill" title="Eliminar"><i class="bi bi-trash"></i></button>
+          `;
+        }
+
+        return `
+          <tr>
+            <td><strong>${r.titulo}</strong></td>
+            <td><span class="text-muted text-xs">${r.autor}</span></td>
+            <td><span class="badge bg-light text-dark border">${r.habilidad}</span></td>
+            <td><span class="badge bg-primary-light text-primary">${r.tipo}</span></td>
+            <td><span class="text-muted text-xs">${r.fecha}</span></td>
+            <td class="text-center">
+              ${actionButtons}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Cambiar estado del recurso
+    async function changeStatus(id, newStatus) {
+      const verb = newStatus === 'aprobado' ? 'aprobar' : 'rechazar';
+      if (confirm(`¿Estás seguro de que deseas ${verb} este recurso didáctico?`)) {
+        await window.ResourceService.update(id, { estado: newStatus });
+        alert(`Recurso modificado a '${newStatus}' correctamente.`);
+        loadAdminDashboardData();
+      }
+    }
+
+    // Eliminar definitivamente
+    async function deleteResourceDirect(id) {
+      if (confirm('¿Estás seguro de que deseas eliminar DEFINITIVAMENTE este recurso de la base de datos? Esta acción es irreversible.')) {
+        await window.ResourceService.delete(id);
+        alert('Recurso eliminado de forma permanente.');
+        loadAdminDashboardData();
+      }
+    }
+  </script>
+</body>
+</html>

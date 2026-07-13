@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350" width="500" height="350">
+  <!-- Fondo suave -->
+  <rect width="500" height="350" rx="30" fill="none"/>
+  
+  <!-- Círculos de fondo decorativos -->
+  <circle cx="100" cy="80" r="40" fill="#e3f2fd" opacity="0.6" />
+  <circle cx="420" cy="270" r="60" fill="#e8f5e9" opacity="0.6" />
+  <circle cx="440" cy="90" r="30" fill="#fff8e1" opacity="0.8" />
+  
+  <!-- Pantalla / Dispositivo Central -->
+  <rect x="120" y="70" width="260" height="180" rx="15" fill="#1565C0" stroke="#0d47a1" stroke-width="6"/>
+  <rect x="135" y="85" width="230" height="150" rx="8" fill="#FFFFFF"/>
+  
+  <!-- Base de la tableta / laptop -->
+  <rect x="200" y="250" width="100" height="10" fill="#90caf9" rx="5"/>
+  <ellipse cx="250" cy="260" rx="70" ry="12" fill="#78909c"/>
+
+  <!-- Contenido en Pantalla -->
+  <!-- Globo de diálogo "Hello!" -->
+  <path d="M160 140 C 160 110, 220 110, 220 140 C 220 150, 210 160, 200 165 L 195 175 L 192 165 C 170 160, 160 150, 160 140 Z" fill="#FFD54F" stroke="#fbc02d" stroke-width="2"/>
+  <text x="172" y="145" font-family="'Poppins', sans-serif" font-weight="800" font-size="14" fill="#0d47a1">HELLO!</text>
+  
+  <!-- Letras A B C flotantes -->
+  <text x="250" y="130" font-family="'Poppins', sans-serif" font-weight="900" font-size="36" fill="#43A047">A</text>
+  <text x="290" y="170" font-family="'Poppins', sans-serif" font-weight="900" font-size="28" fill="#e53935">B</text>
+  <text x="260" y="210" font-family="'Poppins', sans-serif" font-weight="900" font-size="32" fill="#1565C0">C</text>
+  
+  <!-- Auriculares ilustrados en la pantalla -->
+  <path d="M310 120 A 20 20 0 0 0 350 120" fill="none" stroke="#1565C0" stroke-width="4" stroke-linecap="round"/>
+  <rect x="306" y="118" width="8" height="12" rx="3" fill="#1565C0"/>
+  <rect x="346" y="118" width="8" height="12" rx="3" fill="#1565C0"/>
+
+  <!-- Decoración exterior -->
+  <!-- Libro Abierto Flotando a la izquierda -->
+  <g transform="translate(40, 170)">
+    <rect width="70" height="50" rx="5" fill="#43A047" stroke="#2e7d32" stroke-width="2"/>
+    <path d="M35 0 L35 50" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="8" y1="12" x2="28" y2="12" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <line x1="8" y1="24" x2="28" y2="24" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <line x1="8" y1="36" x2="22" y2="36" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <line x1="42" y1="12" x2="62" y2="12" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <line x1="42" y1="24" x2="62" y2="24" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <line x1="42" y1="36" x2="56" y2="36" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Lápiz de color flotando a la derecha -->
+  <g transform="translate(390, 80) rotate(45)">
+    <rect x="0" y="0" width="15" height="60" fill="#FFD54F"/>
+    <polygon points="0,0 7.5,-15 15,0" fill="#ffb300"/>
+    <polygon points="3,-10 7.5,-15 12,-10" fill="#37474f"/>
+    <rect x="0" y="50" width="15" height="10" fill="#ff8a80" rx="2"/>
+    <rect x="0" y="46" width="15" height="4" fill="#cfd8dc"/>
+  </g>
+  
+  <!-- Estrellas Brillantes -->
+  <!-- Estrella 1 -->
+  <polygon points="80,50 83,57 90,57 85,62 87,69 80,65 73,69 75,62 70,57 77,57" fill="#FFD54F"/>
+  <!-- Estrella 2 -->
+  <polygon points="410,210 412,215 418,215 413,219 415,225 410,221 405,225 407,219 402,215 408,215" fill="#FFD54F"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="24" fill="#e8f5e9"/>
+  <!-- Libro Abierto -->
+  <path d="M30 75 C 42 68, 54 68, 60 76 C 66 68, 78 68, 90 75 L 90 40 C 78 33, 66 33, 60 41 C 54 33, 42 33, 30 40 Z" fill="#ffffff" stroke="#43a047" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Páginas Intermedias -->
+  <path d="M60 41 L 60 76" stroke="#43a047" stroke-width="4"/>
+  <!-- Renglones de Lectura -->
+  <line x1="38" x2="52" y1="48" y2="48" stroke="#81c784" stroke-width="2" stroke-linecap="round"/>
+  <line x1="38" x2="52" y1="56" y2="56" stroke="#81c784" stroke-width="2" stroke-linecap="round"/>
+  <line x1="38" x2="48" y1="64" y2="64" stroke="#81c784" stroke-width="2" stroke-linecap="round"/>
+  <line x1="68" x2="82" y1="48" y2="48" stroke="#81c784" stroke-width="2" stroke-linecap="round"/>
+  <line x1="68" x2="82" y1="56" y2="56" stroke="#81c784" stroke-width="2" stroke-linecap="round"/>
+  <line x1="68" x2="78" y1="64" y2="64" stroke="#81c784" stroke-width="2" stroke-linecap="round"/>
+  <!-- Destello / Estrella -->
+  <polygon points="90,25 92,30 97,30 93,33 95,38 90,35 85,38 87,33 83,30 88,30" fill="#FFD54F"/>
+</svg>

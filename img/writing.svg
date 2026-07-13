@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="24" fill="#fff8e1"/>
+  <!-- Hoja de Papel -->
+  <rect x="35" y="30" width="50" height="65" rx="5" fill="#FFFFFF" stroke="#ffb300" stroke-width="4"/>
+  <!-- Renglones en Papel -->
+  <line x1="45" x2="75" y1="45" y2="45" stroke="#ffe082" stroke-width="3" stroke-linecap="round"/>
+  <line x1="45" x2="75" y1="58" y2="58" stroke="#ffe082" stroke-width="3" stroke-linecap="round"/>
+  <line x1="45" x2="65" y1="71" y2="71" stroke="#ffe082" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Lápiz de Dibujo -->
+  <g transform="translate(68, 48) rotate(-45)">
+    <rect x="0" y="0" width="10" height="40" fill="#FFD54F" stroke="#ffb300" stroke-width="1"/>
+    <polygon points="0,0 5,-10 10,0" fill="#ffe082" stroke="#ffb300" stroke-width="1"/>
+    <polygon points="2,-6 5,-10 8,-6" fill="#37474f"/>
+    <rect x="0" y="35" width="10" height="6" fill="#ff8a80" rx="1"/>
+  </g>
+</svg>

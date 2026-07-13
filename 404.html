@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Recurso No Encontrado</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Hojas de Estilos Personalizadas -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body style="background-color: var(--color-bg);">
+
+  <!-- NAVBAR FIJA -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/logo.svg" alt="Logo Repositorio" onerror="this.src='https://placehold.co/80x80/1565c0/ffffff?text=ENG3'">
+        <span>English 3°</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO ERROR -->
+  <main class="container error-container fade-in-up">
+    <div class="error-code">404</div>
+    <h1 class="error-title">¡Ups! Recurso no encontrado</h1>
+    <p class="lead text-muted max-width-600 mb-4">
+      La página que buscas no existe o el material didáctico no ha sido aprobado por el administrador todavía. ¡No te preocupes! Puedes regresar y seguir explorando más recursos.
+    </p>
+    <div class="d-flex gap-3 justify-content-center">
+      <a href="index.html" class="btn btn-hero">
+        <i class="bi bi-house-door-fill me-2"></i>Ir al Inicio
+      </a>
+      <a href="recursos.html" class="btn btn-outline-primary rounded-pill px-4 fw-bold fs-6 border-2 d-flex align-items-center">
+        <i class="bi bi-search me-2"></i>Explorar Catálogo
+      </a>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer-custom mt-auto">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2026 Repositorio de Recursos Digitales de Inglés - Grado Tercero. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JS Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.UI.setupNavbar();
+    });
+  </script>
+</body>
+</html>

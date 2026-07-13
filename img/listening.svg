@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="24" fill="#e3f2fd"/>
+  <!-- Diadema de Auriculares -->
+  <path d="M35 60 A 25 25 0 0 1 85 60" fill="none" stroke="#1e88e5" stroke-width="6" stroke-linecap="round"/>
+  <!-- Auricular Izquierdo -->
+  <rect x="28" y="55" width="12" height="22" rx="5" fill="#1565C0" stroke="#0d47a1" stroke-width="1.5"/>
+  <rect x="32" y="60" width="4" height="12" rx="2" fill="#90caf9"/>
+  <!-- Auricular Derecho -->
+  <rect x="80" y="55" width="12" height="22" rx="5" fill="#1565C0" stroke="#0d47a1" stroke-width="1.5"/>
+  <rect x="84" y="60" width="4" height="12" rx="2" fill="#90caf9"/>
+  <!-- Ondas de Sonido -->
+  <path d="M12 60 C 17 55, 17 65, 22 60" fill="none" stroke="#90caf9" stroke-width="3" stroke-linecap="round"/>
+  <path d="M98 60 C 103 55, 103 65, 108 60" fill="none" stroke="#90caf9" stroke-width="3" stroke-linecap="round"/>
+  <!-- Notas Musicales -->
+  <path d="M50 35 L 60 30 L 60 45 M50 35 L 50 48" fill="none" stroke="#FFD54F" stroke-width="2"/>
+  <circle cx="47" cy="48" r="3" fill="#FFD54F"/>
+  <circle cx="57" cy="45" r="3" fill="#FFD54F"/>
+</svg>

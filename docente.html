@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Docente - English 3°</title>
+  <meta name="description" content="Panel del docente para publicar y administrar recursos educativos de inglés.">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Hojas de Estilos Personalizadas -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- NAVBAR FIJA -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/logo.svg" alt="Logo Repositorio" onerror="this.src='https://placehold.co/80x80/1565c0/ffffff?text=ENG3'">
+        <span>English 3° - Docente</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="recursos.html"><i class="bi bi-folder2-open me-1"></i>Recursos</a>
+          </li>
+          <li class="nav-item ms-lg-2" id="loginBtnContainer">
+            <!-- Cargado por JS -->
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENEDOR DASHBOARD -->
+  <main class="container dashboard-container">
+    <div class="row">
+      <!-- MENÚ SIDEBAR -->
+      <aside class="col-lg-3 mb-4">
+        <div class="sidebar-menu">
+          <div class="text-center py-3 border-bottom mb-3">
+            <img src="img/teacher.svg" alt="Foto Profesor" class="rounded-circle border-3 border border-primary mb-2" style="width: 70px; height: 70px;" onerror="this.src='https://placehold.co/70x70/1565c0/ffffff?text=T'">
+            <h6 class="m-0 fw-bold text-primary-dark" id="teacherName">Prof. Carolina Rojas</h6>
+            <span class="text-muted text-xs">Docente de Primaria</span>
+          </div>
+          
+          <a href="#" class="menu-item active" onclick="switchTab(event, 'tab-recursos')">
+            <i class="bi bi-journal-album"></i> Mis recursos
+          </a>
+          <a href="#" class="menu-item" onclick="switchTab(event, 'tab-subir')">
+            <i class="bi bi-cloud-arrow-up-fill"></i> Subir recurso
+          </a>
+          <a href="#" class="menu-item" onclick="switchTab(event, 'tab-perfil')">
+            <i class="bi bi-person-badge"></i> Mi Perfil
+          </a>
+          <hr class="my-2 border-2">
+          <a href="#" class="menu-item logout" id="btnDashboardLogout">
+            <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+          </a>
+        </div>
+      </aside>
+
+      <!-- SECCIONES DE CONTENIDO -->
+      <section class="col-lg-9">
+        
+        <!-- VISTA 1: MIS RECURSOS -->
+        <div id="tab-recursos" class="dashboard-tab">
+          <div class="dashboard-card fade-in-up">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+              <h3 class="m-0 text-primary-dark"><i class="bi bi-folder-fill me-2 text-warning"></i>Mis Recursos Publicados</h3>
+              <button class="btn btn-primary rounded-pill btn-sm fw-bold px-3" onclick="document.querySelector('[onclick*=\\'tab-subir\\']').click()">
+                <i class="bi bi-plus-circle me-1"></i> Subir nuevo
+              </button>
+            </div>
+            
+            <!-- Resumen Estadístico Rápido -->
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-sm-4">
+                <div class="stats-card border border-2 border-primary-light">
+                  <h6 class="text-muted text-xs">Aprobados</h6>
+                  <span class="stats-number text-success" id="countAprobados">0</span>
+                </div>
+              </div>
+              <div class="col-6 col-sm-4">
+                <div class="stats-card border border-2 border-warning-light">
+                  <h6 class="text-muted text-xs">En Revisión</h6>
+                  <span class="stats-number text-warning" id="countPendientes">0</span>
+                </div>
+              </div>
+              <div class="col-12 col-sm-4">
+                <div class="stats-card border border-2 border-danger-light">
+                  <h6 class="text-muted text-xs">Total Subidos</h6>
+                  <span class="stats-number text-primary" id="countTotal">0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabla de Recursos -->
+            <div class="table-responsive">
+              <table class="table custom-table">
+                <thead>
+                  <tr>
+                    <th>Título</th>
+                    <th>Habilidad</th>
+                    <th>Formato</th>
+                    <th>Estado</th>
+                    <th>Nota</th>
+                    <th class="text-center">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="teacherResourcesTable">
+                  <!-- Dinámico JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISTA 2: SUBIR RECURSO -->
+        <div id="tab-subir" class="dashboard-tab d-none">
+          <div class="dashboard-card fade-in-up">
+            <h3 class="mb-4 text-primary-dark border-bottom pb-3"><i class="bi bi-cloud-arrow-up-fill me-2 text-primary"></i>Subir Nuevo Recurso Educativo</h3>
+            
+            <form id="uploadResourceForm">
+              <div class="row g-3">
+                <!-- Título -->
+                <div class="col-md-6">
+                  <label for="resTitle" class="form-label fw-bold text-xs">Título del recurso</label>
+                  <input type="text" class="form-control" id="resTitle" required placeholder="Ej. Animal Sounds Bingo">
+                </div>
+                <!-- Habilidad -->
+                <div class="col-md-6">
+                  <label for="resSkill" class="form-label fw-bold text-xs">Habilidad comunicativa</label>
+                  <select class="form-select" id="resSkill" required>
+                    <option value="" disabled selected>Selecciona habilidad...</option>
+                    <option value="Listening">👂 Listening</option>
+                    <option value="Reading">📖 Reading</option>
+                    <option value="Writing">✍️ Writing</option>
+                    <option value="Speaking">🗣️ Speaking</option>
+                  </select>
+                </div>
+
+                <!-- Descripción -->
+                <div class="col-12">
+                  <label for="resDesc" class="form-label fw-bold text-xs">Descripción corta del recurso (Máximo 200 caracteres)</label>
+                  <textarea class="form-control" id="resDesc" rows="3" required placeholder="Describe qué aprenderán los estudiantes y cómo usar la herramienta didáctica..."></textarea>
+                </div>
+
+                <!-- Tema principal -->
+                <div class="col-md-4">
+                  <label for="resTopic" class="form-label fw-bold text-xs">Tema específico</label>
+                  <input type="text" class="form-control" id="resTopic" required placeholder="Ej. Animals, Family, Clothing...">
+                </div>
+                <!-- DBA -->
+                <div class="col-md-4">
+                  <label for="resDBA" class="form-label fw-bold text-xs">Alineación con DBA (Inglés)</label>
+                  <select class="form-select" id="resDBA" required>
+                    <option value="DBA 1">DBA 1 (Saludos & Vocabulario)</option>
+                    <option value="DBA 2">DBA 2 (Sonidos & Instrucciones)</option>
+                    <option value="DBA 3">DBA 3 (Preguntas simples)</option>
+                    <option value="DBA 4">DBA 4 (Descripción del entorno)</option>
+                    <option value="DBA 5">DBA 5 (Acciones cotidianas)</option>
+                  </select>
+                </div>
+                <!-- Grado -->
+                <div class="col-md-4">
+                  <label for="resGrade" class="form-label fw-bold text-xs">Grado escolar</label>
+                  <input type="text" class="form-control" id="resGrade" value="3" readonly style="background-color:#f1f5f9;">
+                </div>
+
+                <!-- Nivel -->
+                <div class="col-md-4">
+                  <label for="resLevel" class="form-label fw-bold text-xs">Nivel de dificultad</label>
+                  <select class="form-select" id="resLevel" required>
+                    <option value="Inicial">Inicial</option>
+                    <option value="Intermedio">Intermedio</option>
+                    <option value="Avanzado">Avanzado</option>
+                  </select>
+                </div>
+                <!-- Tipo de Recurso -->
+                <div class="col-md-4">
+                  <label for="resType" class="form-label fw-bold text-xs">Tipo de recurso (Formato)</label>
+                  <select class="form-select" id="resType" required>
+                    <option value="PDF">📄 PDF Imprimible</option>
+                    <option value="Video">🎥 Video interactivo</option>
+                    <option value="Juego">🎮 Juego HTML5</option>
+                    <option value="Audio">🔊 Audio educativo</option>
+                    <option value="Infografía">📊 Infografía didáctica</option>
+                  </select>
+                </div>
+                <!-- Duración -->
+                <div class="col-md-4">
+                  <label for="resDuration" class="form-label fw-bold text-xs">Duración sugerida</label>
+                  <input type="text" class="form-control" id="resDuration" required placeholder="Ej. 15 min, 30 min, 1 hora">
+                </div>
+
+                <!-- Autor -->
+                <div class="col-md-6">
+                  <label for="resAuthor" class="form-label fw-bold text-xs">Autor del Recurso</label>
+                  <input type="text" class="form-control" id="resAuthor" readonly style="background-color:#f1f5f9;">
+                </div>
+                <!-- Palabras clave -->
+                <div class="col-md-6">
+                  <label for="resTags" class="form-label fw-bold text-xs">Palabras clave (Separadas por comas)</label>
+                  <input type="text" class="form-control" id="resTags" required placeholder="Ej. animals, sounds, game, colors">
+                </div>
+
+                <!-- Archivo y URL -->
+                <div class="col-md-6">
+                  <label for="resFile" class="form-label fw-bold text-xs">Subir archivo educativo (PDF/MP3/ZIP)</label>
+                  <input type="file" class="form-control" id="resFile">
+                </div>
+                <div class="col-md-6">
+                  <label for="resLink" class="form-label fw-bold text-xs">O URL externa de integración</label>
+                  <input type="url" class="form-control" id="resLink" placeholder="https://mi-recurso.com">
+                </div>
+
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-success rounded-pill px-4 fw-bold" id="btnUploadSubmit">
+                    <span class="spinner-border spinner-border-sm me-2 d-none" id="uploadSpinner" role="status" aria-hidden="true"></span>
+                    <i class="bi bi-check-circle me-1"></i>Guardar y Enviar a Revisión
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- VISTA 3: MI PERFIL -->
+        <div id="tab-perfil" class="dashboard-tab d-none">
+          <div class="dashboard-card fade-in-up">
+            <h3 class="mb-4 text-primary-dark border-bottom pb-3"><i class="bi bi-person-badge me-2 text-primary"></i>Perfil del Educador</h3>
+            
+            <div class="row align-items-center mb-4">
+              <div class="col-md-3 text-center mb-3 mb-md-0">
+                <img src="img/teacher.svg" alt="Foto Profesor Grande" class="rounded-circle border border-4 border-primary p-1 shadow-sm" style="width: 140px; height: 140px;" onerror="this.src='https://placehold.co/140x140/1565c0/ffffff?text=Teacher'">
+              </div>
+              <div class="col-md-9">
+                <h4 class="text-primary-dark" id="profileName">Prof. Carolina Rojas</h4>
+                <p class="text-muted mb-2"><i class="bi bi-envelope-fill me-2"></i>teacher@recursos.edu</p>
+                <p class="text-muted mb-2"><i class="bi bi-mortarboard-fill me-2"></i>Institución Educativa: <strong>Colegio Técnico Distrital Tercer Grado</strong></p>
+                <span class="badge bg-primary rounded-pill px-3 py-2"><i class="bi bi-shield-check me-1"></i>Docente Autorizado</span>
+              </div>
+            </div>
+            
+            <h5 class="mt-5 text-primary-dark"><i class="bi bi-journal-bookmark-fill me-2"></i>Línea de Enfoque Pedagógico</h5>
+            <p>
+              Diseño y estructuración de contenidos dinámicos para grado tercero de primaria, enfocados en metodologías de aprendizaje basado en juegos (Gamificación) y aprendizaje comunicativo (CLT).
+            </p>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="footer-bottom mt-0">
+        <p class="mb-0">&copy; 2026 Repositorio de Recursos Digitales de Inglés - Grado Tercero. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JS Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/ui.js"></script>
+  
+  <script>
+    document.addEventListener('appReady', () => {
+      // 1. Proteger acceso. Si no es teacher, redirige
+      if (!window.UI.checkProtection('teacher')) return;
+      
+      // Configurar navbar común
+      window.UI.setupNavbar();
+
+      // Cargar datos de docente activo
+      const user = window.AuthService.getCurrentUser();
+      document.getElementById('teacherName').innerText = user.nombre;
+      document.getElementById('profileName').innerText = user.nombre;
+      document.getElementById('resAuthor').value = user.nombre;
+
+      // Cerrar sesión
+      document.getElementById('btnDashboardLogout').addEventListener('click', (e) => {
+        e.preventDefault();
+        window.AuthService.logout();
+      });
+
+      // Cargar tabla de recursos
+      loadTeacherResources();
+
+      // Configurar guardado de recursos
+      setupUploadForm();
+    });
+
+    // Cambiar de Pestaña (Single Page)
+    function switchTab(e, tabId) {
+      e.preventDefault();
+      
+      // Ocultar todas las pestañas
+      document.querySelectorAll('.dashboard-tab').forEach(tab => {
+        tab.classList.add('d-none');
+      });
+
+      // Quitar clase activa del menú
+      document.querySelectorAll('.sidebar-menu .menu-item').forEach(item => {
+        item.classList.remove('active');
+      });
+
+      // Mostrar pestaña activa
+      document.getElementById(tabId).classList.remove('d-none');
+      e.currentTarget.classList.add('active');
+      
+      // Si cambia a lista, recargar recursos
+      if (tabId === 'tab-recursos') {
+        loadTeacherResources();
+      }
+    }
+
+    // Cargar recursos del docente actual
+    function loadTeacherResources() {
+      const user = window.AuthService.getCurrentUser();
+      const allResources = window.ResourceService.getAll();
+      
+      // Filtrar recursos donde el autor sea este profesor
+      const teacherResources = allResources.filter(r => r.autor === user.nombre);
+
+      // Calcular estadísticas rápidas
+      const aprobados = teacherResources.filter(r => r.estado === 'aprobado').length;
+      const pendientes = teacherResources.filter(r => r.estado === 'pendiente').length;
+
+      document.getElementById('countAprobados').innerText = aprobados;
+      document.getElementById('countPendientes').innerText = pendientes;
+      document.getElementById('countTotal').innerText = teacherResources.length;
+
+      // Renderizar tabla
+      const tableBody = document.getElementById('teacherResourcesTable');
+      if (teacherResources.length === 0) {
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="text-center py-4 text-muted italic">
+              <i class="bi bi-cloud-arrow-up-fill" style="font-size: 2rem;"></i>
+              <p class="mb-0 mt-2">No has publicado ningún recurso educativo aún. ¡Comienza subiendo el primero!</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tableBody.innerHTML = teacherResources.map(r => {
+        let statusBadge = '';
+        if (r.estado === 'aprobado') statusBadge = '<span class="status-badge status-approved"><i class="bi bi-check-circle-fill me-1"></i>Aprobado</span>';
+        if (r.estado === 'pendiente') statusBadge = '<span class="status-badge status-pending"><i class="bi bi-hourglass-split me-1"></i>Pendiente</span>';
+        if (r.estado === 'rechazado') statusBadge = '<span class="status-badge status-rejected"><i class="bi bi-x-circle-fill me-1"></i>Rechazado</span>';
+
+        const detailLinkHtml = r.estado === 'aprobado' 
+          ? `<a href="detalle.html?id=${r.id}" class="btn btn-sm btn-outline-primary rounded-pill me-1"><i class="bi bi-eye"></i></a>`
+          : `<button class="btn btn-sm btn-outline-primary rounded-pill me-1" disabled><i class="bi bi-eye"></i></button>`;
+
+        return `
+          <tr>
+            <td><strong>${r.titulo}</strong></td>
+            <td><span class="badge bg-light text-dark border">${r.habilidad}</span></td>
+            <td><span class="badge bg-primary-light text-primary">${r.tipo}</span></td>
+            <td>${statusBadge}</td>
+            <td><strong>${r.calificacion > 0 ? r.calificacion + ' ⭐' : 'N/A'}</strong></td>
+            <td class="text-center">
+              ${detailLinkHtml}
+              <button onclick="deleteResource('${r.id}')" class="btn btn-sm btn-outline-danger rounded-pill"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Configurar Formulario de Subida
+    function setupUploadForm() {
+      const form = document.getElementById('uploadResourceForm');
+      const btnSubmit = document.getElementById('btnUploadSubmit');
+      const spinner = document.getElementById('uploadSpinner');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        btnSubmit.disabled = true;
+        spinner.classList.remove('d-none');
+
+        const tags = document.getElementById('resTags').value.split(',').map(t => t.trim()).filter(t => t !== '');
+
+        const recursoData = {
+          titulo: document.getElementById('resTitle').value,
+          descripcion: document.getElementById('resDesc').value,
+          habilidad: document.getElementById('resSkill').value,
+          tema: document.getElementById('resTopic').value,
+          DBA: document.getElementById('resDBA').value,
+          grado: "3",
+          nivel: document.getElementById('resLevel').value,
+          tipo: document.getElementById('resType').value,
+          duracion: document.getElementById('resDuration').value,
+          autor: document.getElementById('resAuthor').value,
+          palabrasClave: tags,
+          archivoUrl: document.getElementById('resLink').value || "recursos/mock_download.pdf"
+        };
+
+        try {
+          await window.ResourceService.create(recursoData);
+          alert('¡Recurso enviado exitosamente! Ha quedado en cola de revisión para que el Administrador lo apruebe.');
+          
+          form.reset();
+          // Volver a configurar el campo de autor por defecto
+          const user = window.AuthService.getCurrentUser();
+          document.getElementById('resAuthor').value = user.nombre;
+
+          // Cambiar a la pestaña de Mis Recursos
+          document.querySelector('[onclick*=\\'tab-recursos\\']').click();
+        } catch (error) {
+          alert('Error al intentar guardar el recurso.');
+          console.error(error);
+        } finally {
+          btnSubmit.disabled = false;
+          spinner.classList.add('d-none');
+        }
+      });
+    }
+
+    // Función global para eliminar recursos de forma simulada
+    async function deleteResource(id) {
+      if (confirm('¿Estás seguro de que deseas eliminar este recurso didáctico?')) {
+        await window.ResourceService.delete(id);
+        alert('Recurso eliminado correctamente.');
+        loadTeacherResources();
+      }
+    }
+  </script>
+</body>
+</html>

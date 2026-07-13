@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión - English 3°</title>
+  <meta name="description" content="Acceso seguro para docentes y administradores del repositorio de inglés de tercer grado.">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Hojas de Estilos Personalizadas -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body style="background: radial-gradient(circle at 50% 50%, #eff6ff 0%, #dbeafe 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem;">
+
+  <div class="login-card w-100 fade-in-up">
+    <!-- Encabezado de la Tarjeta -->
+    <div class="login-header">
+      <a href="index.html" class="text-white d-block mb-3" style="font-size: 1.5rem; font-weight: 800;">
+        <i class="bi bi-book-half me-1"></i> English 3°
+      </a>
+      <h2>¡Hola, Educador!</h2>
+      <p class="mb-0 text-white-50">Ingresa tus credenciales para acceder a tu panel de control.</p>
+    </div>
+
+    <!-- Cuerpo de la Tarjeta -->
+    <div class="login-body">
+      <!-- Banner de Credenciales de Demostración (Útil para revisión) -->
+      <div class="alert alert-info border shadow-sm p-3 mb-4 rounded-3" style="font-size: 0.8rem;">
+        <p class="fw-bold mb-1"><i class="bi bi-info-circle-fill me-1"></i> Cuentas de Acceso de Prueba:</p>
+        <ul class="mb-0 ps-3">
+          <li><strong>Docente:</strong> <code class="text-primary">teacher@recursos.edu</code> / <code class="text-primary">docente123</code></li>
+          <li><strong>Admin:</strong> <code class="text-primary">admin@recursos.edu</code> / <code class="text-primary">admin123</code></li>
+        </ul>
+      </div>
+
+      <!-- Alerta de Error -->
+      <div id="loginError" class="alert alert-danger d-none border shadow-sm p-2 mb-3 rounded-3" style="font-size: 0.85rem;">
+        <i class="bi bi-exclamation-triangle-fill me-1"></i> <span id="errorMsg">Error de login</span>
+      </div>
+
+      <form id="loginForm">
+        <!-- Campo Correo -->
+        <div class="mb-3">
+          <label for="loginEmail" class="form-label fw-bold text-xs">Correo electrónico</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0" style="border-color:#cbd5e1;"><i class="bi bi-envelope text-muted"></i></span>
+            <input type="email" class="form-control border-start-0" id="loginEmail" required placeholder="correo@recursos.edu" style="border-color:#cbd5e1;">
+          </div>
+        </div>
+
+        <!-- Campo Contraseña -->
+        <div class="mb-4">
+          <label for="loginPassword" class="form-label fw-bold text-xs">Contraseña</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0" style="border-color:#cbd5e1;"><i class="bi bi-lock text-muted"></i></span>
+            <input type="password" class="form-control border-start-0" id="loginPassword" required placeholder="••••••••" style="border-color:#cbd5e1;">
+          </div>
+        </div>
+
+        <!-- Botones de Acción -->
+        <button type="submit" class="btn login-btn d-flex align-items-center justify-content-center" id="btnLoginSubmit">
+          <span class="spinner-border spinner-border-sm me-2 d-none" id="loginSpinner" role="status" aria-hidden="true"></span>
+          Iniciar Sesión
+        </button>
+        
+        <a href="index.html" class="btn btn-outline-secondary rounded-pill w-100 mt-2 py-2 fw-bold text-xs">
+          <i class="bi bi-arrow-left me-1"></i> Volver al inicio
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JS Scripts -->
+  <script src="js/main.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Redirigir si ya está autenticado
+      const user = window.AuthService.getCurrentUser();
+      if (user) {
+        redirectUser(user);
+      }
+
+      const form = document.getElementById('loginForm');
+      const emailInput = document.getElementById('loginEmail');
+      const passwordInput = document.getElementById('loginPassword');
+      const errorDiv = document.getElementById('loginError');
+      const errorMsg = document.getElementById('errorMsg');
+      
+      const btnSubmit = document.getElementById('btnLoginSubmit');
+      const spinner = document.getElementById('loginSpinner');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Mostrar Loading
+        errorDiv.classList.add('d-none');
+        btnSubmit.disabled = true;
+        spinner.classList.remove('d-none');
+
+        try {
+          const loggedUser = await window.AuthService.login(emailInput.value, passwordInput.value);
+          redirectUser(loggedUser);
+        } catch (error) {
+          // Ocultar Loading y mostrar error
+          btnSubmit.disabled = false;
+          spinner.classList.add('d-none');
+          errorMsg.innerText = error.message;
+          errorDiv.classList.remove('d-none');
+        }
+      });
+    });
+
+    function redirectUser(user) {
+      const params = new URLSearchParams(window.location.search);
+      const redirectUrl = params.get('redirect');
+      
+      if (redirectUrl) {
+        window.location.href = decodeURIComponent(redirectUrl);
+        return;
+      }
+
+      if (user.role === 'teacher') {
+        window.location.href = 'docente.html';
+      } else if (user.role === 'admin') {
+        window.location.href = 'administrador.html';
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

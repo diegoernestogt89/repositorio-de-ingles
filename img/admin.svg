@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="60" fill="#e8f5e9"/>
+  <!-- Engranaje (Gears) -->
+  <circle cx="60" cy="60" r="22" fill="#43a047"/>
+  <!-- Dientes del Engranaje -->
+  <g fill="#43a047" transform="translate(60,60)">
+    <rect x="-6" y="-30" width="12" height="60" rx="3"/>
+    <rect x="-6" y="-30" width="12" height="60" rx="3" transform="rotate(45)"/>
+    <rect x="-6" y="-30" width="12" height="60" rx="3" transform="rotate(90)"/>
+    <rect x="-6" y="-30" width="12" height="60" rx="3" transform="rotate(135)"/>
+  </g>
+  <!-- Núcleo central del engranaje -->
+  <circle cx="60" cy="60" r="14" fill="#e8f5e9"/>
+  
+  <!-- Icono de Seguridad Llave / Destello -->
+  <circle cx="60" cy="60" r="6" fill="#FFD54F"/>
+</svg>

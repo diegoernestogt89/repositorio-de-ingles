@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Recursos - English 3°</title>
+  <meta name="description" content="Busca y filtra recursos digitales de inglés por habilidad, nivel, tipo de recurso y Derechos Básicos de Aprendizaje (DBA).">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Hojas de Estilos Personalizadas -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- NAVBAR FIJA -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/logo.svg" alt="Logo Repositorio" onerror="this.src='https://placehold.co/80x80/1565c0/ffffff?text=ENG3'">
+        <span>English 3°</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="recursos.html"><i class="bi bi-folder2-open me-1"></i>Recursos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="docente.html"><i class="bi bi-person-workspace me-1"></i>Docentes</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#acerca-de"><i class="bi bi-info-circle me-1"></i>Acerca de</a>
+          </li>
+          <li class="nav-item ms-lg-2" id="loginBtnContainer">
+            <a class="btn btn-login nav-link" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Iniciar sesión</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SECCIÓN BANNER TÍTULO -->
+  <div class="bg-primary text-white py-4 mb-4" style="background: radial-gradient(circle, var(--color-primary) 0%, var(--color-primary-dark) 100%);">
+    <div class="container">
+      <h1 class="mb-1"><i class="bi bi-folder2-open me-2 text-warning"></i>Catálogo de Recursos</h1>
+      <p class="mb-0 text-white-50">Explora e interactúa con el material educativo diseñado para tercer grado de primaria.</p>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="container mb-5">
+    <div class="row">
+      <!-- PANEL LATERAL DE FILTROS -->
+      <div class="col-lg-3 mb-4">
+        <div class="filter-sidebar">
+          <div class="d-flex justify-content-between align-items-center filter-title">
+            <span class="m-0"><i class="bi bi-funnel-fill me-2 text-primary"></i>Filtros</span>
+            <button class="btn btn-link btn-sm text-decoration-none text-muted p-0" id="btnResetFilters">Limpiar todo</button>
+          </div>
+          
+          <!-- Filtro de Habilidad -->
+          <div class="filter-group">
+            <label class="filter-label" for="filterSkill">Habilidad Comunicativa</label>
+            <select id="filterSkill" class="form-select filter-select">
+              <option value="all">Todas las habilidades</option>
+              <option value="listening">👂 Listening</option>
+              <option value="reading">📖 Reading</option>
+              <option value="writing">✍️ Writing</option>
+              <option value="speaking">🗣️ Speaking</option>
+            </select>
+          </div>
+
+          <!-- Filtro de Nivel -->
+          <div class="filter-group">
+            <label class="filter-label" for="filterLevel">Nivel de Inglés</label>
+            <select id="filterLevel" class="form-select filter-select">
+              <option value="all">Todos los niveles</option>
+              <option value="inicial">Inicial (Basic)</option>
+              <option value="intermedio">Intermedio (Medium)</option>
+              <option value="avanzado">Avanzado (High)</option>
+            </select>
+          </div>
+
+          <!-- Filtro de Tipo de Recurso -->
+          <div class="filter-group">
+            <label class="filter-label" for="filterType">Tipo de Recurso</label>
+            <select id="filterType" class="form-select filter-select">
+              <option value="all">Todos los formatos</option>
+              <option value="pdf">📄 PDF Imprimible</option>
+              <option value="video">🎥 Video interactivo</option>
+              <option value="juego">🎮 Juego HTML5</option>
+              <option value="audio">🔊 Audio educativo</option>
+              <option value="infografía">📊 Infografía didáctica</option>
+            </select>
+          </div>
+
+          <!-- Filtro de DBA -->
+          <div class="filter-group">
+            <label class="filter-label" for="filterDBA">Derechos Básicos (DBA)</label>
+            <select id="filterDBA" class="form-select filter-select">
+              <option value="all">Todos los DBAs</option>
+              <option value="dba 1">DBA 1 (Vocabulario & Saludos)</option>
+              <option value="dba 2">DBA 2 (Instrucciones & Sonidos)</option>
+              <option value="dba 3">DBA 3 (Preguntas & Respuestas)</option>
+              <option value="dba 4">DBA 4 (Descripción del entorno)</option>
+              <option value="dba 5">DBA 5 (Hábitos & Acciones)</option>
+            </select>
+          </div>
+
+          <!-- Filtro de Ordenar -->
+          <div class="filter-group">
+            <label class="filter-label" for="sortOrder">Ordenar por</label>
+            <select id="sortOrder" class="form-select filter-select">
+              <option value="recientes">Más recientes</option>
+              <option value="valorados">Mejor calificados</option>
+              <option value="nombre-asc">Nombre (A - Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- REJILLA DE RECURSOS Y BÚSQUEDA -->
+      <div class="col-lg-9">
+        <!-- Input de Búsqueda Dinámica -->
+        <div class="bg-white p-3 rounded-3 border mb-4 shadow-sm">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0 border-2" style="border-color:#e2e8f0;"><i class="bi bi-search text-primary"></i></span>
+            <input type="text" id="searchInput" class="form-control border-start-0 border-2" style="border-color:#e2e8f0; font-weight: 500;" placeholder="Buscar recursos por título, tema, palabras clave o autor...">
+          </div>
+          <div class="mt-2 text-muted text-xs d-flex justify-content-between align-items-center">
+            <span id="resultsCount">Cargando recursos...</span>
+            <span class="badge bg-light text-dark border"><i class="bi bi-tag-fill text-warning me-1"></i>Grado Tercero</span>
+          </div>
+        </div>
+
+        <!-- Grid de Recursos -->
+        <div class="row" id="catalogGrid">
+          <!-- Dinámico JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h5><i class="bi bi-book-half me-2"></i>English 3°</h5>
+          <p>Plataforma educativa para la gestión de recursos de inglés orientados a niños de tercer grado de primaria.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Enlaces Útiles</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html">Página de Inicio</a></li>
+            <li class="mb-2"><a href="login.html">Acceso Docentes</a></li>
+            <li class="mb-2"><a href="404.html">Soporte Técnico</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5>Contacto</h5>
+          <p><i class="bi bi-envelope-fill me-2"></i>soporte@recursos.edu</p>
+          <p><i class="bi bi-geo-alt-fill me-2"></i>Universidad de Cartagena, Colombia</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="mb-0">&copy; 2026 Repositorio de Recursos Digitales de Inglés - Grado Tercero. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- JS Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/busqueda.js"></script>
+  <script src="js/recursos.js"></script>
+  <script src="js/ui.js"></script>
+  
+  <script>
+    document.addEventListener('appReady', () => {
+      window.UI.setupNavbar();
+      initCatalog();
+    });
+
+    function initCatalog() {
+      const searchInput = document.getElementById('searchInput');
+      const filterSkill = document.getElementById('filterSkill');
+      const filterLevel = document.getElementById('filterLevel');
+      const filterType = document.getElementById('filterType');
+      const filterDBA = document.getElementById('filterDBA');
+      const sortOrder = document.getElementById('sortOrder');
+      const btnReset = document.getElementById('btnResetFilters');
+
+      // Leer parámetros URL iniciales
+      const params = new URLSearchParams(window.location.search);
+      const urlSearch = params.get('buscar');
+      const urlSkill = params.get('habilidad');
+
+      if (urlSearch) {
+        searchInput.value = urlSearch;
+      }
+      if (urlSkill) {
+        filterSkill.value = urlSkill.toLowerCase();
+      }
+
+      // Función principal para filtrar y renderizar
+      function updateCatalog() {
+        const queryText = searchInput.value;
+        const criteria = {
+          habilidad: filterSkill.value,
+          nivel: filterLevel.value,
+          tipo: filterType.value,
+          dba: filterDBA.value
+        };
+        const sortBy = sortOrder.value;
+
+        // 1. Obtener aprobados
+        let resources = window.ResourceService.getAllApproved();
+
+        // 2. Aplicar Búsqueda de Texto
+        resources = window.SearchEngine.search(resources, queryText);
+
+        // 3. Aplicar Filtros de Categoría
+        resources = window.ResourceOperations.filter(resources, criteria);
+
+        // 4. Ordenar
+        resources = window.ResourceOperations.sort(resources, sortBy);
+
+        // 5. Renderizar
+        window.UI.renderResourceGrid('catalogGrid', resources);
+
+        // 6. Actualizar Contador de Resultados
+        const resultsCount = document.getElementById('resultsCount');
+        resultsCount.innerText = `Mostrando ${resources.length} recurso${resources.length !== 1 ? 's' : ''} encontrado${resources.length !== 1 ? 's' : ''}`;
+      }
+
+      // Escuchadores de eventos
+      searchInput.addEventListener('input', updateCatalog);
+      filterSkill.addEventListener('change', updateCatalog);
+      filterLevel.addEventListener('change', updateCatalog);
+      filterType.addEventListener('change', updateCatalog);
+      filterDBA.addEventListener('change', updateCatalog);
+      sortOrder.addEventListener('change', updateCatalog);
+
+      // Limpiar filtros
+      btnReset.addEventListener('click', () => {
+        searchInput.value = '';
+        filterSkill.value = 'all';
+        filterLevel.value = 'all';
+        filterType.value = 'all';
+        filterDBA.value = 'all';
+        sortOrder.value = 'recientes';
+        updateCatalog();
+      });
+
+      // Primera carga de la página
+      updateCatalog();
+    }
+  </script>
+</body>
+</html>
